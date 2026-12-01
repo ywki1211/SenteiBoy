@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吊り金具選定君MAX｜HAMILeX 300角トラス天吊り金具 選定シミュレーター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grad-1: #e0f2fe;
+      --bg-grad-2: #fef3c7;
+      --bg-grad-3: #fce7f3;
+      --card: #ffffff;
+      --sub-card: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --accent-pink: #ec4899;
+      --accent-yellow: #f59e0b;
+      --accent-mint: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans JP", sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, #f0f9ff 45%, var(--bg-grad-2) 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.25);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .brand-badge {
+      background: #facc15;
+      color: #713f12;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .brand .sub {
+      font-size: 0.8rem;
+      color: #e0f2fe;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    button:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
+    }
+    button.primary {
+      background: #facc15;
+      border-color: #eab308;
+      color: #422006;
+    }
+    button.primary:hover {
+      background: #fde047;
+    }
+    button.success {
+      background: #10b981;
+      border-color: #059669;
+      color: #ffffff;
+    }
+    button.success:hover {
+      background: #34d399;
+    }
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .doc-links-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+      margin-right: 4px;
+    }
+    .doc-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .doc-link-btn:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.22);
+    }
+    .doc-link-btn.sub {
+      background: #fdf2f8;
+      border-color: #f9a8d4;
+      color: #be185d;
+    }
+    .doc-link-btn.sub:hover {
+      background: #db2777;
+      border-color: #db2777;
+      color: #ffffff;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1580px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1080px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    .preset-group {
+      margin-bottom: 10px;
+    }
+    .preset-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      color: #334155;
+    }
+    .preset-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-row.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.76rem;
+      color: #475569;
+      font-weight: 700;
+    }
+    input, select {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      width: 100%;
+      transition: 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .seg-tabs.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .seg-tabs button {
+      border: none;
+      background: transparent;
+      padding: 7px 4px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      color: #475569;
+      box-shadow: none;
+      transform: none;
+    }
+    .seg-tabs button.active {
+      background: #ffffff;
+      color: #0284c7;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+    .result-hero {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) {
+      .result-hero { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    }
+    .kpi:nth-child(2)::before { background: linear-gradient(90deg, #ec4899, #f472b6); }
+    .kpi:nth-child(3)::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .kpi:nth-child(4)::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .kpi .k-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi .k-val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-top: 3px;
+    }
+    .kpi .k-sub {
+      font-size: 0.75rem;
+      color: #0284c7;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px) {
+      .visual-grid { grid-template-columns: 1fr; }
+    }
+    .svg-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-left: 5px solid;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .alert.ok { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .alert.warn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .alert.err { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 7px;
+      text-align: left;
+    }
+    th {
+      color: #475569;
+      font-weight: 800;
+      background: #f1f5f9;
+    }
+    tr.cand-row { cursor: pointer; transition: 0.12s; }
+    tr.cand-row:hover { background: #f0f9ff; }
+    tr.cand-row.selected { background: #e0f2fe; font-weight: 700; }
+    .badge {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .b-best { background: #10b981; color: #ffffff; }
+    .b-ok { background: #e2e8f0; color: #334155; }
+    .b-warn { background: #f59e0b; color: #ffffff; }
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .saved-item {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <h1>吊り金具選定君MAX</h1>
+          <span class="brand-badge">PRO EDITION</span>
+        </div>
+        <div class="sub">HAMILeX 300角トラス天吊り金具 選定・穴位置シミュレーター（CH-1B ＋ CHパイプ ＋ CH-63B / CH-93B）</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="primary" onclick="copyCurrentSpec()">📋 施工指示テキストコピー</button>
+      <button class="success" onclick="addToProjectList()">＋ 検討リストに追加</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- 左側：入力パネル -->
+    <div>
+      <div class="card">
+        <h2><span><span class="step-pill">STEP 1</span>モニタークイック選択・スペック</span></h2>
+
+        <div class="preset-group">
+          <div class="preset-label">モニタークイック選択（型番クリックで自動入力）</div>
+          <div class="preset-btns" id="monitorPresets"></div>
+          <div style="margin-top:8px;display:flex;gap:6px;">
+            <a id="btnMonitorDrawingSide" class="doc-link-btn sub" style="width:100%;justify-content:center;" href="https://smj.jp.sharp/bs/lcd-display/lineup/pnme/download_files/pnme552_dimensionaldrawing.pdf?__CAMCID=xkfxRxGsHf-936&__CAMI=3.2.0.1.PQiCcwElA.WmKi00xyF62yv3aa-72&__CAMSID=WmKi00xyF62yv3aa-72&__CAMVID=PQiCcwElA&_c_d=1&_ct=1796093386290&_gl=1*nzizya*_gcl_au*MTQ1MTY5OTczNy4xNzkwMzMwMjMz*_ga*MzYwMTczNTM1LjE3ODg3NDQ3MjA.*_ga_E9NZ25ZMZ0*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_6MQ8VF2DKW*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_DHNSK1QRMV*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_YFNSD9V4MC*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw" target="_blank" rel="noopener noreferrer">📐 LCD-ME552 メーカー公式図面を開く ↗</a>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:10px;">
+          <div class="form-row full">
+            <label>設置場所メモ・モニター型番</label>
+            <input type="text" id="modelName" value="LCD-ME552" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>画面サイズ (V型)</label>
+            <input type="number" id="inch" value="55" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>モニター質量 (kg)</label>
+            <input type="number" id="weight" step="0.1" value="13.2" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>モニター横幅 W (mm)</label>
+            <input type="number" id="monW" value="1233" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>モニター高さ H (mm)</label>
+            <input type="number" id="monH" value="704" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>VESA 横ピッチ (mm)</label>
+            <input type="number" id="vesaW" value="400" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>VESA 縦ピッチ (mm)</label>
+            <input type="number" id="vesaH" value="400" oninput="recalc()" />
+          </div>
+          <div class="form-row full">
+            <label>テレビ取付金具 (CH-63B / CH-93B)</label>
+            <select id="bracketMode" onchange="recalc()">
+              <option value="auto">自動判定（75V以上 / 80kg超 / VESA600超でCH-93B）</option>
+              <option value="CH-63B">CH-63B 固定（耐荷重80kg / 標準）</option>
+              <option value="CH-93B">CH-93B 固定（耐荷重140kg / 大型ワイド）</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span><span class="step-pill">STEP 2</span>300角トラス設置・希望高さ条件</span></h2>
+        <div class="form-grid">
+          <div class="form-row full">
+            <label>トラス設置位置（300角トラスのどこに乗せるか）</label>
+            <div class="seg-tabs" id="trussMountTabs">
+              <button type="button" class="active" data-val="bottom" onclick="setTrussMount('bottom', this)">トラス下面（下面乗せ）</button>
+              <button type="button" data-val="top" onclick="setTrussMount('top', this)">トラス上端（上面乗せ）</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>トラス上端高さ FL+ (mm)</label>
+            <input type="number" id="trussTopFL" step="10" value="4300" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>挟みプレート・スペーサー厚 (mm)</label>
+            <input type="number" id="spacerThick" step="1" value="0" oninput="setSpacerManual()" />
+          </div>
+
+          <div class="form-row full">
+            <label>挟み込み金具クイック入力（トラスとCH-1Bの間に挟む部材）</label>
+            <div class="preset-btns" id="spacerPresets">
+              <button type="button" class="preset-btn active" data-thick="0" onclick="setSpacerPreset(0, this)">なし (0mm)</button>
+              <button type="button" class="preset-btn" data-thick="5" onclick="setSpacerPreset(5, this)">300トラス専用プレート (5mm)</button>
+              <button type="button" class="preset-btn" data-thick="30" onclick="setSpacerPreset(30, this)">ダクター D1金具 (30mm)</button>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <label>希望モニター高さの測定基準</label>
+            <div class="seg-tabs three" id="heightOriginTabs">
+              <button type="button" class="active" data-val="floor" onclick="setHeightOrigin('floor', this)">床基準 (FL+)</button>
+              <button type="button" data-val="trussTop" onclick="setHeightOrigin('trussTop', this)">トラス上面基準</button>
+              <button type="button" data-val="trussBottom" onclick="setHeightOrigin('trussBottom', this)">トラス下面基準</button>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <label>モニターのどこの高さを合わせるか</label>
+            <div class="seg-tabs three" id="monRefTabs">
+              <button type="button" class="active" data-val="bottom" onclick="setMonRef('bottom', this)">モニター下端</button>
+              <button type="button" data-val="center" onclick="setMonRef('center', this)">モニター中心</button>
+              <button type="button" data-val="top" onclick="setMonRef('top', this)">モニター上端</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label id="targetHeightLabel">希望モニター高さ FL+ (mm)</label>
+            <input type="number" id="targetMonHeight" step="10" value="2200" oninput="recalc()" />
+          </div>
+          <div class="form-row">
+            <label>VESA中心オフセット (mm)</label>
+            <input type="number" id="vesaOffsetY" step="5" value="0" title="モニター幾何学中心からVESA中心が上下にずれる場合に入力（上ずれ＋／下ずれ−）" oninput="recalc()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span><span class="step-pill">STEP 3</span>検討リスト（複数台まとめ）</span> <button type="button" onclick="copyAllProjectList()" style="padding:4px 9px;font-size:0.74rem;">一括コピー</button></h2>
+        <div id="savedList" class="saved-list">
+          <div style="color:var(--muted);font-size:0.78rem;">右上の「＋ 検討リストに追加」で複数台の選定結果を保存できます。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右側：結果・図面パネル -->
+    <div>
+      <div id="alertBox"></div>
+
+      <div class="result-hero">
+        <div class="kpi">
+          <div class="k-title">選定パイプ品番</div>
+          <div class="k-val" id="resPipe">CH-1100B</div>
+          <div class="k-sub" id="resPipeLen">パイプ全長 1100mm</div>
+        </div>
+        <div class="kpi">
+          <div class="k-title">CH-1B 使用穴（3穴中）</div>
+          <div class="k-val" id="resCh1bHole">中穴 (130mm)</div>
+          <div class="k-sub" id="resOverlap">ボルト上側差込 150mm</div>
+        </div>
+        <div class="kpi">
+          <div class="k-title">パイプ上部 使用穴（4穴中）</div>
+          <div class="k-val" id="resPipeTopHole">上から 3番目</div>
+          <div class="k-sub" id="resPipeTopDist">パイプ上端から 150mm</div>
+        </div>
+        <div class="kpi">
+          <div class="k-title">パイプ下部 使用穴（2穴中）</div>
+          <div class="k-val" id="resPipeBotHole">下穴 (下端50mm)</div>
+          <div class="k-sub" id="resBracketName">テレビ金具: CH-63B</div>
+        </div>
+      </div>
+
+      <div class="doc-links">
+        <span class="doc-links-title">📐 公式製品・図面ページ:</span>
+        <a id="linkMonitor" class="doc-link-btn sub" href="https://smj.jp.sharp/bs/lcd-display/lineup/pnme/download_files/pnme552_dimensionaldrawing.pdf?__CAMCID=xkfxRxGsHf-936&__CAMI=3.2.0.1.PQiCcwElA.WmKi00xyF62yv3aa-72&__CAMSID=WmKi00xyF62yv3aa-72&__CAMVID=PQiCcwElA&_c_d=1&_ct=1796093386290&_gl=1*nzizya*_gcl_au*MTQ1MTY5OTczNy4xNzkwMzMwMjMz*_ga*MzYwMTczNTM1LjE3ODg3NDQ3MjA.*_ga_E9NZ25ZMZ0*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_6MQ8VF2DKW*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_DHNSK1QRMV*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_YFNSD9V4MC*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw" target="_blank" rel="noopener noreferrer">🖥️ LCD-ME552 公式図面 ↗</a>
+        <a id="linkCh1b" class="doc-link-btn" href="https://hamilex.hayami.co.jp/products/detail/index.php?id=1201" target="_blank" rel="noopener noreferrer">🔗 CH-1B 公式図面・仕様 ↗</a>
+        <a id="linkPipe" class="doc-link-btn" href="https://hamilex.hayami.co.jp/products/detail/index.php?id=1237" target="_blank" rel="noopener noreferrer">🔗 CH-1100B 公式図面・仕様 ↗</a>
+        <a id="linkBracket" class="doc-link-btn" href="https://hamilex.hayami.co.jp/products/detail/index.php?id=1205" target="_blank" rel="noopener noreferrer">🔗 CH-63B 公式図面・仕様 ↗</a>
+        <a id="linkCadList" class="doc-link-btn" href="https://hamilex.hayami.co.jp/customer/dxf/" target="_blank" rel="noopener noreferrer">📂 ハヤミ公式CAD・総組図一覧 ↗</a>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h2>設置全体 断面シミュレーション図（300角トラス〜床面）</h2>
+          <div class="svg-box">
+            <svg id="sceneSvg" viewBox="0 0 560 450"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>CH-1B・パイプ上下 穴位置詳細図</h2>
+          <div class="svg-box">
+            <svg id="holeSvg" viewBox="0 0 420 485"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>全パイプ・穴位置組み合わせ 候補一覧（クリックで切替可能）</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>判定</th>
+                <th>パイプ品番</th>
+                <th>CH-1B穴 (下端から)</th>
+                <th>パイプ上穴 (上端から)</th>
+                <th>パイプ下穴 (下端から)</th>
+                <th>CH-1B面〜VESA</th>
+                <th id="thActualHeight">仕上がり FL+</th>
+                <th>目標との誤差</th>
+                <th>ボルト上差込</th>
+              </tr>
+            </thead>
+            <tbody id="candTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">コピーしました</div>
+
+  <script>
+    const MONITOR_PRESETS = [
+      { code: "LCD-E328", label: "E328 (32V)", inch: 32, w: 727, h: 422, weight: 5.7, vesaW: 100, vesaH: 100, drawingUrl: "https://sharp-displays.jp.sharp/support/webdl/dl_service/data/display/outline/E328_PD_outline_ver2.0.pdf" },
+      { code: "LCD-E436", label: "E436 (43V)", inch: 43, w: 968, h: 559, weight: 8.6, vesaW: 200, vesaH: 200, drawingUrl: "https://sharp-displays.jp.sharp/support/webdl/dl_service/data/outline/E436_outline_without_stand_v3.pdf" },
+      { code: "PN-HW431", label: "HW431 (43V)", inch: 43, w: 968, h: 559, weight: 9.0, vesaW: 200, vesaH: 200, drawingUrl: "https://jp.sharp/restricted/business/lcd-display/cms/images/HW431_size.pdf" },
+      { code: "PN-ME501", label: "ME501 (50V)", inch: 50, w: 1128, h: 649, weight: 17.3, vesaW: 400, vesaH: 400, drawingUrl: "https://sharp-displays.jp.sharp/support/webdl/dl_service/data/display/outline/ME501_outline.pdf" },
+      { code: "PN-HW551", label: "HW551 (55V)", inch: 55, w: 1239, h: 711.5, weight: 16.0, vesaW: 400, vesaH: 200, drawingUrl: "https://jp.sharp/restricted/business/lcd-display/cms/images/HW551_size.pdf" },
+      { code: "LCD-ME552", label: "ME552 (55V)", inch: 55, w: 1233, h: 704, weight: 13.2, vesaW: 400, vesaH: 400, drawingUrl: "https://smj.jp.sharp/bs/lcd-display/lineup/pnme/download_files/pnme552_dimensionaldrawing.pdf?__CAMCID=xkfxRxGsHf-936&__CAMI=3.2.0.1.PQiCcwElA.WmKi00xyF62yv3aa-72&__CAMSID=WmKi00xyF62yv3aa-72&__CAMVID=PQiCcwElA&_c_d=1&_ct=1796093386290&_gl=1*nzizya*_gcl_au*MTQ1MTY5OTczNy4xNzkwMzMwMjMz*_ga*MzYwMTczNTM1LjE3ODg3NDQ3MjA.*_ga_E9NZ25ZMZ0*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_6MQ8VF2DKW*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_DHNSK1QRMV*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_YFNSD9V4MC*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw" },
+      { code: "LCD-ME651", label: "ME651 (65V)", inch: 65, w: 1462, h: 837, weight: 29.4, vesaW: 400, vesaH: 400, drawingUrl: "https://sharp-displays.jp.sharp/support/webdl/dl_service/data/display/outline/ME651_outline.pdf" },
+      { code: "PN-HW752", label: "HW752 (75V)", inch: 75, w: 1680, h: 959, weight: 24.0, vesaW: 600, vesaH: 400, drawingUrl: "https://smj.jp.sharp/bs/lcd-display/lineup/pnhw/download_files/pn-hw752_outline.pdf" },
+      { code: "LCD-E988", label: "E988 (98V)", inch: 98, w: 2195, h: 1250, weight: 65.4, vesaW: 600, vesaH: 400, drawingUrl: "https://sharp-displays.jp.sharp/support/webdl/dl_service/data/display/outline/E988_outline_ver1.0.pdf" }
+    ];
+
+    const PIPES = [
+      { name: "CH-500B", len: 500, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1233" },
+      { name: "CH-800B", len: 800, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1235" },
+      { name: "CH-1100B", len: 1100, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1237" },
+      { name: "CH-1400B", len: 1400, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1239" },
+      { name: "CH-1700B", len: 1700, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1241" },
+      { name: "CH-2000B", len: 2000, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1243" },
+      { name: "CH-2300B", len: 2300, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1245" }
+    ];
+
+    const CH1B_TOTAL_LEN = 230;
+    const CH1B_HOLES = [
+      { id: 1, name: "下穴", distFromBottom: 80 },
+      { id: 2, name: "中穴", distFromBottom: 130 },
+      { id: 3, name: "上穴", distFromBottom: 180 }
+    ];
+
+    const PIPE_TOP_HOLES = [
+      { id: 1, name: "上から1番目", distFromTop: 50 },
+      { id: 2, name: "上から2番目", distFromTop: 100 },
+      { id: 3, name: "上から3番目", distFromTop: 150 },
+      { id: 4, name: "上から4番目", distFromTop: 200 }
+    ];
+
+    const PIPE_BOT_HOLES = [
+      { id: 1, name: "下穴 (下端50mm)", shortName: "下穴", distFromBottom: 50 },
+      { id: 2, name: "上穴 (下端150mm)", shortName: "上穴", distFromBottom: 150 }
+    ];
+
+    const BRACKETS = {
+      "CH-63B": { name: "CH-63B", maxWeight: 80, maxVesaW: 600, dropFromBotBolt: 140, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1205" },
+      "CH-93B": { name: "CH-93B", maxWeight: 140, maxVesaW: 900, dropFromBotBolt: 165, url: "https://hamilex.hayami.co.jp/products/detail/index.php?id=1265" }
+    };
+
+    let trussMountMode = "bottom"; // "bottom" = 下面乗せ / "top" = 上面乗せ
+    let heightOriginMode = "floor";  // "floor" = 床基準 / "trussTop" = トラス上面基準 / "trussBottom" = トラス下面基準
+    let monRefMode = "bottom";       // "bottom" = 下端 / "center" = 中心 / "top" = 上端
+    let selectedMonitorDrawingUrl = "https://smj.jp.sharp/bs/lcd-display/lineup/pnme/download_files/pnme552_dimensionaldrawing.pdf?__CAMCID=xkfxRxGsHf-936&__CAMI=3.2.0.1.PQiCcwElA.WmKi00xyF62yv3aa-72&__CAMSID=WmKi00xyF62yv3aa-72&__CAMVID=PQiCcwElA&_c_d=1&_ct=1796093386290&_gl=1*nzizya*_gcl_au*MTQ1MTY5OTczNy4xNzkwMzMwMjMz*_ga*MzYwMTczNTM1LjE3ODg3NDQ3MjA.*_ga_E9NZ25ZMZ0*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_6MQ8VF2DKW*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_DHNSK1QRMV*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw*_ga_YFNSD9V4MC*czE3OTYwOTI5NjAkbzIkZzEkdDE3OTYwOTMzNDMkajYwJGwwJGgw";
+    let manualCandidateKey = null;
+    let currentBest = null;
+    let savedItems = [];
+
+    function initPresets() {
+      const listEl = document.getElementById("monitorPresets");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      MONITOR_PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn" + (p.code === "LCD-ME552" ? " active" : "");
+        btn.textContent = p.label;
+        btn.onclick = () => applyPreset(p, btn);
+        listEl.appendChild(btn);
+      });
+    }
+
+    function applyPreset(p, btn) {
+      document.querySelectorAll("#monitorPresets .preset-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("modelName").value = p.code;
+      document.getElementById("inch").value = p.inch;
+      document.getElementById("weight").value = p.weight;
+      document.getElementById("monW").value = p.w;
+      document.getElementById("monH").value = p.h;
+      document.getElementById("vesaW").value = p.vesaW;
+      document.getElementById("vesaH").value = p.vesaH;
+      selectedMonitorDrawingUrl = p.drawingUrl;
+      manualCandidateKey = null;
+      recalc();
+    }
+
+    function updateMonitorDrawingLinks(modelName) {
+      const matched = MONITOR_PRESETS.find(p => modelName.toUpperCase().includes(p.code.toUpperCase()));
+      const url = matched ? matched.drawingUrl : selectedMonitorDrawingUrl;
+      const sideBtn = document.getElementById("btnMonitorDrawingSide");
+      if (sideBtn) {
+        sideBtn.href = url;
+        sideBtn.textContent = `📐 ${modelName} メーカー公式図面を開く ↗`;
+      }
+      const barBtn = document.getElementById("linkMonitor");
+      if (barBtn) {
+        barBtn.href = url;
+        barBtn.textContent = `🖥️ ${modelName} 公式図面 ↗`;
+      }
+    }
+
+    function setTrussMount(val, btn) {
+      trussMountMode = val;
+      document.querySelectorAll("#trussMountTabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      manualCandidateKey = null;
+      recalc();
+    }
+
+    function setHeightOrigin(val, btn) {
+      heightOriginMode = val;
+      document.querySelectorAll("#heightOriginTabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const labelEl = document.getElementById("targetHeightLabel");
+      const inputEl = document.getElementById("targetMonHeight");
+      const thEl = document.getElementById("thActualHeight");
+
+      if (val === "floor") {
+        labelEl.textContent = "希望モニター高さ FL+ (mm)";
+        thEl.textContent = "仕上がり FL+";
+        inputEl.value = 2200;
+      } else if (val === "trussTop") {
+        labelEl.textContent = "トラス上面からの下り寸法 (mm)";
+        thEl.textContent = "トラス上面からの下り";
+        inputEl.value = 2100;
+      } else {
+        labelEl.textContent = "トラス下面からの下り寸法 (mm)";
+        thEl.textContent = "トラス下面からの下り";
+        inputEl.value = 1800;
+      }
+
+      manualCandidateKey = null;
+      recalc();
+    }
+
+    function setSpacerPreset(thick, btn) {
+      document.getElementById("spacerThick").value = thick;
+      document.querySelectorAll("#spacerPresets .preset-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      manualCandidateKey = null;
+      recalc();
+    }
+
+    function setSpacerManual() {
+      const val = parseFloat(document.getElementById("spacerThick").value);
+      document.querySelectorAll("#spacerPresets .preset-btn").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.thick) === val);
+      });
+      manualCandidateKey = null;
+      recalc();
+    }
+
+    function setMonRef(val, btn) {
+      monRefMode = val;
+      document.querySelectorAll("#monRefTabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      manualCandidateKey = null;
+      recalc();
+    }
+
+    function recalc() {
+      const modelName = document.getElementById("modelName").value.trim() || "モニター";
+      const inch = parseFloat(document.getElementById("inch").value) || 55;
+      const weight = parseFloat(document.getElementById("weight").value) || 0;
+      const monW = parseFloat(document.getElementById("monW").value) || 1200;
+      const monH = parseFloat(document.getElementById("monH").value) || 700;
+      const vesaW = parseFloat(document.getElementById("vesaW").value) || 400;
+      const vesaH = parseFloat(document.getElementById("vesaH").value) || 400;
+      const bracketMode = document.getElementById("bracketMode").value;
+
+      const trussTopFL = parseFloat(document.getElementById("trussTopFL").value) || 4300;
+      const trussBottomFL = trussTopFL - 300;
+      const spacerThick = parseFloat(document.getElementById("spacerThick").value) || 0;
+      const targetVal = parseFloat(document.getElementById("targetMonHeight").value) || 0;
+      const vesaOffsetY = parseFloat(document.getElementById("vesaOffsetY").value) || 0;
+
+      // 目標のモニター基準位置を床からの高さ(targetFloorRefFL)へ換算
+      let targetFloorRefFL = targetVal;
+      if (heightOriginMode === "trussTop") {
+        targetFloorRefFL = trussTopFL - targetVal;
+      } else if (heightOriginMode === "trussBottom") {
+        targetFloorRefFL = trussBottomFL - targetVal;
+      }
+
+      // 下面乗せ・上面乗せともに、それぞれの基準面の上にスペーサーを敷いてCH-1Bを載せる
+      const mountSurfaceFL = trussMountMode === "top" ? trussTopFL : trussBottomFL;
+      const mountBaseFL = mountSurfaceFL + spacerThick;
+
+      // テレビ取付金具の選定
+      let selectedBracketKey = "CH-63B";
+      if (bracketMode === "CH-93B") {
+        selectedBracketKey = "CH-93B";
+      } else if (bracketMode === "auto") {
+        if (inch >= 75 || weight > 80 || vesaW > 600) {
+          selectedBracketKey = "CH-93B";
+        }
+      }
+      const bracket = BRACKETS[selectedBracketKey];
+
+      const candidates = [];
+      PIPES.forEach(pipe => {
+        CH1B_HOLES.forEach(ch1bHole => {
+          PIPE_TOP_HOLES.forEach(pTop => {
+            PIPE_BOT_HOLES.forEach(pBot => {
+              const ch1bMountToBolt = CH1B_TOTAL_LEN - ch1bHole.distFromBottom;
+              const effectivePipeSpan = pipe.len - pTop.distFromTop - pBot.distFromBottom;
+              const totalDrop = ch1bMountToBolt + effectivePipeSpan + bracket.dropFromBotBolt;
+
+              const actualVesaFL = mountBaseFL - totalDrop;
+              let actualFloorRefFL = actualVesaFL;
+              if (monRefMode === "bottom") actualFloorRefFL = actualVesaFL - vesaOffsetY - (monH / 2);
+              if (monRefMode === "center") actualFloorRefFL = actualVesaFL - vesaOffsetY;
+              if (monRefMode === "top") actualFloorRefFL = actualVesaFL - vesaOffsetY + (monH / 2);
+
+              let actualDisplayVal = actualFloorRefFL;
+              if (heightOriginMode === "trussTop") {
+                actualDisplayVal = trussTopFL - actualFloorRefFL;
+              } else if (heightOriginMode === "trussBottom") {
+                actualDisplayVal = trussBottomFL - actualFloorRefFL;
+              }
+
+              const actualBottomFL = actualVesaFL - vesaOffsetY - (monH / 2);
+              const actualTopFL = actualVesaFL - vesaOffsetY + (monH / 2);
+
+              const diff = actualDisplayVal - targetVal;
+              const absDiff = Math.abs(diff);
+
+              const isSafeInsertion = pTop.distFromTop >= 100 && effectivePipeSpan > 150;
+              const isTrussClear = actualTopFL <= trussBottomFL;
+              const penalty = (isSafeInsertion ? 0 : 35) + (pBot.id === 1 ? 0 : 8) + (isTrussClear ? 0 : 500);
+
+              const key = `${pipe.name}_${ch1bHole.id}_${pTop.id}_${pBot.id}`;
+              candidates.push({
+                key,
+                pipe,
+                ch1bHole,
+                pTop,
+                pBot,
+                ch1bMountToBolt,
+                effectivePipeSpan,
+                totalDrop,
+                actualVesaFL,
+                actualFloorRefFL,
+                actualDisplayVal,
+                actualBottomFL,
+                actualTopFL,
+                diff,
+                absDiff,
+                isSafeInsertion,
+                isTrussClear,
+                score: absDiff + penalty
+              });
+            });
+          });
+        });
+      });
+
+      candidates.sort((a, b) => a.score - b.score);
+
+      let chosen = candidates[0];
+      if (manualCandidateKey) {
+        const found = candidates.find(c => c.key === manualCandidateKey);
+        if (found) chosen = found;
+      }
+
+      currentBest = {
+        chosen,
+        modelName,
+        inch,
+        weight,
+        monW,
+        monH,
+        vesaW,
+        vesaH,
+        bracket,
+        trussMountMode,
+        heightOriginMode,
+        monRefMode,
+        trussBottomFL,
+        trussTopFL,
+        mountSurfaceFL,
+        mountBaseFL,
+        spacerThick,
+        targetVal,
+        targetFloorRefFL
+      };
+
+      // KPI更新
+      document.getElementById("resPipe").textContent = chosen.pipe.name;
+      document.getElementById("resPipeLen").textContent = `パイプ全長 ${chosen.pipe.len}mm`;
+      document.getElementById("resCh1bHole").textContent = `${chosen.ch1bHole.name} (下端${chosen.ch1bHole.distFromBottom}mm)`;
+      document.getElementById("resOverlap").textContent = `ボルト上側差込 ${chosen.pTop.distFromTop}mm`;
+      document.getElementById("resPipeTopHole").textContent = chosen.pTop.name;
+      document.getElementById("resPipeTopDist").textContent = `パイプ上端から ${chosen.pTop.distFromTop}mm`;
+      document.getElementById("resPipeBotHole").textContent = chosen.pBot.name;
+      document.getElementById("resBracketName").textContent = `テレビ金具: ${bracket.name} (耐荷重${bracket.maxWeight}kg)`;
+
+      // モニター＆金具の公式図面・仕様ページリンクの動的更新
+      updateMonitorDrawingLinks(modelName);
+      const pipeLinkEl = document.getElementById("linkPipe");
+      if (pipeLinkEl) {
+        pipeLinkEl.href = chosen.pipe.url;
+        pipeLinkEl.textContent = `🔗 ${chosen.pipe.name} 公式図面・仕様 ↗`;
+      }
+      const bracketLinkEl = document.getElementById("linkBracket");
+      if (bracketLinkEl) {
+        bracketLinkEl.href = bracket.url;
+        bracketLinkEl.textContent = `🔗 ${bracket.name} 公式図面・仕様 ↗`;
+      }
+
+      // アラート判定
+      const alerts = [];
+      if (chosen.actualTopFL > trussBottomFL) {
+        alerts.push({ type: "err", msg: `⚠️ トラス干渉警告: モニター上端 (FL+${Math.round(chosen.actualTopFL)}mm) が300角トラス下面 (FL+${Math.round(trussBottomFL)}mm) に干渉します。長いパイプへ変更してください。` });
+      }
+      if (weight > bracket.maxWeight) {
+        alerts.push({ type: "err", msg: `⚠️ 耐荷重超過: モニター質量 ${weight}kg が ${bracket.name} の耐荷重 (${bracket.maxWeight}kg) を超えています。` });
+      }
+      if (vesaW > bracket.maxVesaW) {
+        alerts.push({ type: "err", msg: `⚠️ VESA幅超過: VESA横ピッチ ${vesaW}mm が ${bracket.name} の対応最大幅 (${bracket.maxVesaW}mm) を超えています。` });
+      }
+      if (!chosen.isSafeInsertion) {
+        alerts.push({ type: "warn", msg: `⚠️ 差込代注意: パイプ上穴が「上から1番目(50mm)」のため差込代が浅めです。可能であれば上から2番目(100mm)以上の穴をご検討ください。` });
+      }
+      if (chosen.actualBottomFL < 2000) {
+        alerts.push({ type: "warn", msg: `⚠️ 頭上クリアランス注意: モニター下端が FL+${Math.round(chosen.actualBottomFL)}mm です（通行エリアの場合は2,000mm以上推奨）。` });
+      }
+      if (alerts.length === 0) {
+        const mountLabel = trussMountMode === "top" ? "トラス上端(上面乗せ)" : "トラス下面(下面乗せ)";
+        const monRefLabel = monRefMode === "bottom" ? "モニター下端" : (monRefMode === "center" ? "モニター中心" : "モニター上端");
+        let resultSummary = "";
+        if (heightOriginMode === "floor") {
+          resultSummary = `仕上がり ${monRefLabel} FL+${Math.round(chosen.actualFloorRefFL)}mm（目標差 ${chosen.diff >= 0 ? "+" : ""}${Math.round(chosen.diff)}mm）`;
+        } else if (heightOriginMode === "trussTop") {
+          resultSummary = `トラス上面から ${monRefLabel}まで ${Math.round(chosen.actualDisplayVal)}mm（FL+${Math.round(chosen.actualFloorRefFL)}mm / 目標差 ${chosen.diff >= 0 ? "+" : ""}${Math.round(chosen.diff)}mm）`;
+        } else {
+          resultSummary = `トラス下面から ${monRefLabel}まで ${Math.round(chosen.actualDisplayVal)}mm（FL+${Math.round(chosen.actualFloorRefFL)}mm / 目標差 ${chosen.diff >= 0 ? "+" : ""}${Math.round(chosen.diff)}mm）`;
+        }
+        alerts.push({
+          type: "ok",
+          msg: `✅ 適合OK（${mountLabel} FL+${Math.round(mountSurfaceFL)}mm ＋ スペーサー${spacerThick}mm ＝ CH-1B基準面 FL+${Math.round(mountBaseFL)}mm）: ${resultSummary}`
+        });
+      }
+      document.getElementById("alertBox").innerHTML = alerts.map(a => `<div class="alert ${a.type}">${a.msg}</div>`).join("");
+
+      // 候補テーブル描画
+      const tbody = document.getElementById("candTableBody");
+      tbody.innerHTML = "";
+      candidates.slice(0, 15).forEach((c, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "cand-row" + (c.key === chosen.key ? " selected" : "");
+        tr.onclick = () => {
+          manualCandidateKey = c.key;
+          recalc();
+        };
+        const badge = !c.isTrussClear
+          ? `<span class="badge b-warn">トラス干渉</span>`
+          : (idx === 0
+            ? `<span class="badge b-best">最適推奨</span>`
+            : (c.isSafeInsertion ? `<span class="badge b-ok">候補</span>` : `<span class="badge b-warn">浅差込</span>`));
+        const diffStr = `${c.diff >= 0 ? "+" : ""}${Math.round(c.diff)} mm`;
+        const valStr = heightOriginMode === "floor"
+          ? `FL+${Math.round(c.actualDisplayVal)} mm`
+          : `${Math.round(c.actualDisplayVal)} mm (FL+${Math.round(c.actualFloorRefFL)})`;
+        tr.innerHTML = `
+          <td>${badge}</td>
+          <td><strong>${c.pipe.name}</strong></td>
+          <td>${c.ch1bHole.name} (${c.ch1bHole.distFromBottom}mm)</td>
+          <td>${c.pTop.name} (${c.pTop.distFromTop}mm)</td>
+          <td>${c.pBot.shortName} (${c.pBot.distFromBottom}mm)</td>
+          <td>${Math.round(c.totalDrop)} mm</td>
+          <td>${valStr}</td>
+          <td><strong>${diffStr}</strong></td>
+          <td>${c.pTop.distFromTop} mm</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      drawSceneSvg(currentBest);
+      drawHoleSvg(currentBest);
+    }
+
+    function drawSceneSvg(data) {
+      const svg = document.getElementById("sceneSvg");
+      const { chosen, trussMountMode, heightOriginMode, monRefMode, trussBottomFL, trussTopFL, mountBaseFL, spacerThick, monW, monH, bracket, modelName } = data;
+      const maxFL = Math.max(mountBaseFL + 340, 4700);
+      const floorY = 415;
+      const topMargin = 28;
+      const scale = (floorY - topMargin) / maxFL;
+      const toY = (fl) => floorY - fl * scale;
+
+      const yTrussTop = toY(trussTopFL);
+      const yTrussBot = toY(trussBottomFL);
+      const yMountBase = toY(mountBaseFL);
+      const yVesa = toY(chosen.actualVesaFL);
+      const yMonTop = toY(chosen.actualTopFL);
+      const yMonBot = toY(chosen.actualBottomFL);
+      const yMonRef = toY(chosen.actualFloorRefFL);
+      const cx = 275;
+
+      let trussLattice = "";
+      for (let x = 75; x < 455; x += 30) {
+        trussLattice += `<line x1="${x}" y1="${yTrussTop}" x2="${x+15}" y2="${yTrussBot}" stroke="#64748b" stroke-width="1.8"/>`;
+        trussLattice += `<line x1="${x+15}" y1="${yTrussBot}" x2="${x+30}" y2="${yTrussTop}" stroke="#64748b" stroke-width="1.8"/>`;
+      }
+
+      const drawMonW = Math.min(Math.max(monW * scale, 72), 210);
+      const drawMonH = Math.max(monH * scale, 38);
+
+      let spacerSvg = "";
+      if (spacerThick > 0) {
+        const spH = Math.max(spacerThick * scale, 4);
+        spacerSvg = `<rect x="${cx - 28}" y="${yMountBase}" width="56" height="${spH}" fill="#f59e0b" rx="1"/>`;
+      }
+
+      const basePlateY = yMountBase - 6;
+      const sleeveTopY = yMountBase;
+      const sleeveH = Math.max(CH1B_TOTAL_LEN * scale, 16);
+
+      const trussModeText = trussMountMode === "top"
+        ? `300角トラス【上面乗せ・貫通】 (上端 FL+${Math.round(trussTopFL)} / 下面 FL+${Math.round(trussBottomFL)})`
+        : `300角トラス【下面乗せ】 (上端 FL+${Math.round(trussTopFL)} / 下面 FL+${Math.round(trussBottomFL)})`;
+
+      const monRefShort = monRefMode === "bottom" ? "下端" : (monRefMode === "center" ? "中心" : "上端");
+
+      // 選択された高さ基準の寸法線を描画
+      let originDimSvg = "";
+      if (heightOriginMode === "floor") {
+        const dimX = 485;
+        originDimSvg = `
+          <line x1="${cx + drawMonW/2 + 4}" y1="${yMonRef}" x2="${dimX + 18}" y2="${yMonRef}" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <line x1="${dimX}" y1="${yMonRef}" x2="${dimX}" y2="${floorY}" stroke="#f97316" stroke-width="2.2"/>
+          <circle cx="${dimX}" cy="${yMonRef}" r="3.5" fill="#f97316"/>
+          <circle cx="${dimX}" cy="${floorY}" r="3.5" fill="#f97316"/>
+          <rect x="${dimX - 115}" y="${(yMonRef + floorY)/2 - 12}" width="110" height="22" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.3"/>
+          <text x="${dimX - 60}" y="${(yMonRef + floorY)/2 + 3}" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="bold">
+            [床基準] ${monRefShort} FL+${Math.round(chosen.actualFloorRefFL)}
+          </text>
+        `;
+      } else {
+        const originY = heightOriginMode === "trussTop" ? yTrussTop : yTrussBot;
+        const originLabel = heightOriginMode === "trussTop" ? "トラス上面" : "トラス下面";
+        const dimX = 485;
+        originDimSvg = `
+          <line x1="460" y1="${originY}" x2="${dimX + 15}" y2="${originY}" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <line x1="${cx + drawMonW/2 + 4}" y1="${yMonRef}" x2="${dimX + 15}" y2="${yMonRef}" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <line x1="${dimX}" y1="${originY}" x2="${dimX}" y2="${yMonRef}" stroke="#ec4899" stroke-width="2.2"/>
+          <circle cx="${dimX}" cy="${originY}" r="3.5" fill="#ec4899"/>
+          <circle cx="${dimX}" cy="${yMonRef}" r="3.5" fill="#ec4899"/>
+          <rect x="${dimX - 115}" y="${(originY + yMonRef)/2 - 12}" width="110" height="22" rx="6" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.3"/>
+          <text x="${dimX - 60}" y="${(originY + yMonRef)/2 + 3}" text-anchor="middle" fill="#be185d" font-size="10" font-weight="bold">
+            ${originLabel}から ${Math.round(chosen.actualDisplayVal)}mm
+          </text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <!-- 床面 -->
+        <line x1="20" y1="${floorY}" x2="540" y2="${floorY}" stroke="#475569" stroke-width="2.5"/>
+        <text x="26" y="${floorY + 17}" fill="#475569" font-size="11" font-weight="bold">FL ±0 (床面)</text>
+
+        <!-- 人物シルエット (1700mm基準) -->
+        <circle cx="88" cy="${toY(1610)}" r="10" fill="#cbd5e1"/>
+        <rect x="76" y="${toY(1500)}" width="24" height="${750 * scale}" rx="6" fill="#cbd5e1"/>
+        <line x1="83" y1="${toY(750)}" x2="81" y2="${floorY}" stroke="#cbd5e1" stroke-width="7"/>
+        <line x1="93" y1="${toY(750)}" x2="95" y2="${floorY}" stroke="#cbd5e1" stroke-width="7"/>
+        <text x="64" y="${toY(1740)}" fill="#64748b" font-size="10" font-weight="bold">H=1700</text>
+
+        <!-- 300角トラス -->
+        <rect x="70" y="${yTrussTop}" width="390" height="4.5" fill="#334155" rx="2"/>
+        <rect x="70" y="${yTrussBot - 4.5}" width="390" height="4.5" fill="#334155" rx="2"/>
+        ${trussLattice}
+        <text x="72" y="${Math.min(yTrussTop, basePlateY) - 8}" fill="#0f172a" font-size="10.5" font-weight="bold">${trussModeText}</text>
+
+        <!-- スペーサー（プレート/ダクター） -->
+        ${spacerSvg}
+
+        <!-- パイプ -->
+        <line x1="${cx}" y1="${sleeveTopY + 4}" x2="${cx}" y2="${yVesa - 6}" stroke="#475569" stroke-width="5.5"/>
+
+        <!-- CH-1B ベース & 筒 -->
+        <rect x="${cx - 24}" y="${basePlateY}" width="48" height="6" fill="#ec4899" rx="2"/>
+        <rect x="${cx - 9}" y="${sleeveTopY}" width="18" height="${sleeveH}" fill="#0284c7" stroke="#0369a1" stroke-width="1.2" rx="2"/>
+
+        <!-- モニター -->
+        <rect x="${cx - drawMonW/2}" y="${yMonTop}" width="${drawMonW}" height="${drawMonH}" rx="6" fill="#0f172a" stroke="#0ea5e9" stroke-width="3"/>
+        <text x="${cx}" y="${(yMonTop + yMonBot)/2 - 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">${modelName}</text>
+        <text x="${cx}" y="${(yMonTop + yMonBot)/2 + 11}" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">${chosen.pipe.name} / ${bracket.name}</text>
+
+        <!-- 選択基準の寸法線 -->
+        ${originDimSvg}
+
+        <!-- モニター上端・下端 FL表示 -->
+        <text x="${cx - drawMonW/2 - 8}" y="${yMonTop + 4}" text-anchor="end" fill="#475569" font-size="10" font-weight="bold">上端 FL+${Math.round(chosen.actualTopFL)}</text>
+        <text x="${cx - drawMonW/2 - 8}" y="${yMonBot + 4}" text-anchor="end" fill="#059669" font-size="10.5" font-weight="bold">下端 FL+${Math.round(chosen.actualBottomFL)}</text>
+      `;
+    }
+
+    function drawHoleSvg(data) {
+      const svg = document.getElementById("holeSvg");
+      const { chosen, bracket } = data;
+
+      const ch1bBaseY = 40;
+      const ch1bBotY = 232;
+      const sc = 0.72;
+
+      const ch1bHoleYs = CH1B_HOLES.map(h => ({
+        ...h,
+        y: ch1bBotY - h.distFromBottom * sc,
+        active: h.id === chosen.ch1bHole.id
+      }));
+
+      const activeCh1bY = ch1bHoleYs.find(h => h.active).y;
+      const pipeTopY = activeCh1bY - chosen.pTop.distFromTop * sc;
+
+      const pipeTopHoleYs = PIPE_TOP_HOLES.map(h => ({
+        ...h,
+        y: pipeTopY + h.distFromTop * sc,
+        active: h.id === chosen.pTop.id
+      }));
+
+      const pipeBotY = 442;
+      const pipeBotHoleYs = PIPE_BOT_HOLES.map(h => ({
+        ...h,
+        y: pipeBotY - h.distFromBottom * sc,
+        active: h.id === chosen.pBot.id
+      }));
+
+      let ch1bHolesSvg = ch1bHoleYs.map(h => `
+        <circle cx="155" cy="${h.y}" r="${h.active ? 7.5 : 5}" fill="${h.active ? '#ec4899' : '#ffffff'}" stroke="${h.active ? '#be185d' : '#64748b'}" stroke-width="2.2"/>
+        <text x="12" y="${h.y + 4}" fill="${h.active ? '#be185d' : '#475569'}" font-size="11" font-weight="${h.active ? 'bold' : 'normal'}">
+          CH-1B ${h.name} (下端${h.distFromBottom}mm)
+        </text>
+        <line x1="126" y1="${h.y}" x2="146" y2="${h.y}" stroke="${h.active ? '#ec4899' : '#94a3b8'}" stroke-dasharray="2,2"/>
+      `).join("");
+
+      let pipeTopHolesSvg = pipeTopHoleYs.map(h => `
+        <circle cx="195" cy="${h.y}" r="${h.active ? 7.5 : 5}" fill="${h.active ? '#ec4899' : '#ffffff'}" stroke="${h.active ? '#be185d' : '#64748b'}" stroke-width="2.2"/>
+        <text x="234" y="${h.y + 4}" fill="${h.active ? '#be185d' : '#475569'}" font-size="11" font-weight="${h.active ? 'bold' : 'normal'}">
+          パイプ上 ${h.name} (${h.distFromTop}mm)
+        </text>
+        <line x1="204" y1="${h.y}" x2="229" y2="${h.y}" stroke="${h.active ? '#ec4899' : '#94a3b8'}" stroke-dasharray="2,2"/>
+      `).join("");
+
+      let pipeBotHolesSvg = pipeBotHoleYs.map(h => `
+        <circle cx="175" cy="${h.y}" r="${h.active ? 7.5 : 5}" fill="${h.active ? '#ec4899' : '#ffffff'}" stroke="${h.active ? '#be185d' : '#64748b'}" stroke-width="2.2"/>
+        <text x="224" y="${h.y + 4}" fill="${h.active ? '#be185d' : '#475569'}" font-size="11" font-weight="${h.active ? 'bold' : 'normal'}">
+          パイプ下 ${h.name}
+        </text>
+        <line x1="184" y1="${h.y}" x2="219" y2="${h.y}" stroke="${h.active ? '#ec4899' : '#94a3b8'}" stroke-dasharray="2,2"/>
+      `).join("");
+
+      svg.innerHTML = `
+        <text x="14" y="21" fill="#0284c7" font-size="12" font-weight="bold">【上部接続】CH-1B（3穴）× パイプ上（4穴）</text>
+        <rect x="115" y="${ch1bBaseY}" width="120" height="8" fill="#ec4899" rx="2"/>
+        <rect x="140" y="${ch1bBaseY + 8}" width="70" height="${ch1bBotY - (ch1bBaseY + 8)}" rx="4" fill="rgba(14,165,233,0.16)" stroke="#0284c7" stroke-width="2"/>
+
+        <rect x="153" y="${pipeTopY}" width="44" height="${266 - pipeTopY}" fill="rgba(148,163,184,0.22)" stroke="#475569" stroke-width="2"/>
+        <line x1="153" y1="${pipeTopY}" x2="197" y2="${pipeTopY}" stroke="#10b981" stroke-width="3"/>
+        <text x="205" y="${pipeTopY + 4}" fill="#059669" font-size="10.5" font-weight="bold">← パイプ上端</text>
+
+        <line x1="130" y1="${activeCh1bY}" x2="220" y2="${activeCh1bY}" stroke="#ec4899" stroke-width="3"/>
+
+        ${ch1bHolesSvg}
+        ${pipeTopHolesSvg}
+
+        <line x1="14" y1="280" x2="406" y2="280" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+        <text x="14" y="302" fill="#0284c7" font-size="12" font-weight="bold">【下部接続】${chosen.pipe.name} 下部（2穴）× ${bracket.name}</text>
+        <rect x="153" y="320" width="44" height="${pipeBotY - 320}" fill="rgba(148,163,184,0.22)" stroke="#475569" stroke-width="2"/>
+        <line x1="153" y1="${pipeBotY}" x2="197" y2="${pipeBotY}" stroke="#10b981" stroke-width="3"/>
+        <text x="18" y="${pipeBotY + 4}" fill="#059669" font-size="10.5" font-weight="bold">パイプ下端 →</text>
+
+        <rect x="142" y="${pipeBotHoleYs.find(h => h.active).y - 16}" width="66" height="58" rx="6" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="132" y1="${pipeBotHoleYs.find(h => h.active).y}" x2="218" y2="${pipeBotHoleYs.find(h => h.active).y}" stroke="#ec4899" stroke-width="3"/>
+
+        ${pipeBotHolesSvg}
+        <text x="175" y="472" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">ピンク線：M10ボルト固定位置</text>
+      `;
+    }
+
+    function formatSpecText(data) {
+      const { chosen, modelName, inch, weight, bracket, trussMountMode, heightOriginMode, monRefMode, trussBottomFL, trussTopFL, mountSurfaceFL, mountBaseFL, spacerThick } = data;
+      const mountLabel = trussMountMode === "top" ? "トラス上端（上面乗せ・貫通）" : "トラス下面（下面乗せ）";
+      const monRefLabel = monRefMode === "bottom" ? "モニター下端" : (monRefMode === "center" ? "モニター中心" : "モニター上端");
+
+      let heightSpecLine = "";
+      if (heightOriginMode === "floor") {
+        heightSpecLine = `・仕上がりモニター高さ（床基準）: ${monRefLabel} FL+${Math.round(chosen.actualFloorRefFL)}mm（下端 FL+${Math.round(chosen.actualBottomFL)}mm / 上端 FL+${Math.round(chosen.actualTopFL)}mm / 目標差 ${chosen.diff >= 0 ? "+" : ""}${Math.round(chosen.diff)}mm）`;
+      } else if (heightOriginMode === "trussTop") {
+        heightSpecLine = `・仕上がりモニター高さ（トラス上面基準）: トラス上面から${monRefLabel}まで ${Math.round(chosen.actualDisplayVal)}mm（下端 FL+${Math.round(chosen.actualBottomFL)}mm / 上端 FL+${Math.round(chosen.actualTopFL)}mm / 目標差 ${chosen.diff >= 0 ? "+" : ""}${Math.round(chosen.diff)}mm）`;
+      } else {
+        heightSpecLine = `・仕上がりモニター高さ（トラス下面基準）: トラス下面から${monRefLabel}まで ${Math.round(chosen.actualDisplayVal)}mm（下端 FL+${Math.round(chosen.actualBottomFL)}mm / 上端 FL+${Math.round(chosen.actualTopFL)}mm / 目標差 ${chosen.diff >= 0 ? "+" : ""}${Math.round(chosen.diff)}mm）`;
+      }
+
+      return [
+        `【吊り金具選定君MAX｜施工指示書】`,
+        `・対象モニター: ${modelName} (${inch}V型 / ${weight}kg)`,
+        `・300角トラス条件: トラス上端 FL+${Math.round(trussTopFL)}mm / トラス下面 FL+${Math.round(trussBottomFL)}mm`,
+        `・設置方法: ${mountLabel} FL+${Math.round(mountSurfaceFL)}mm ＋ スペーサー ${spacerThick}mm ＝ CH-1B基準面 FL+${Math.round(mountBaseFL)}mm`,
+        `・使用金具構成: CH-1B ＋ ${chosen.pipe.name} ＋ ${bracket.name}`,
+        `・CH-1B 穴位置 (3穴中): ${chosen.ch1bHole.name}（下端から ${chosen.ch1bHole.distFromBottom}mm）`,
+        `・パイプ上 穴位置 (4穴中): ${chosen.pTop.name}（上端から ${chosen.pTop.distFromTop}mm）`,
+        `・パイプ下 穴位置 (2穴中): ${chosen.pBot.name}`,
+        heightSpecLine,
+        `※300角トラスへはUボルト/トラスクランプ固定＋落下防止ワイヤーを必ず併用してください。`
+      ].join("\n");
+    }
+
+    function copyCurrentSpec() {
+      if (!currentBest) return;
+      copyText(formatSpecText(currentBest));
+    }
+
+    function addToProjectList() {
+      if (!currentBest) return;
+      savedItems.push(JSON.parse(JSON.stringify(currentBest)));
+      renderSavedList();
+      showToast("検討リストに追加しました");
+    }
+
+    function removeSavedItem(idx) {
+      savedItems.splice(idx, 1);
+      renderSavedList();
+    }
+
+    function renderSavedList() {
+      const box = document.getElementById("savedList");
+      if (savedItems.length === 0) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:0.78rem;">右上の「＋ 検討リストに追加」で複数台の選定結果を保存できます。</div>`;
+        return;
+      }
+      box.innerHTML = savedItems.map((item, i) => `
+        <div class="saved-item">
+          <div>
+            <strong>${i + 1}. ${item.modelName}</strong>（${item.trussMountMode === "top" ? "上面乗せ" : "下面乗せ"}） → <span style="color:#0284c7;font-weight:800;">${item.chosen.pipe.name} / ${item.bracket.name}</span><br/>
+            <span style="color:var(--muted);">CH-1B:${item.chosen.ch1bHole.name} / 上:${item.chosen.pTop.name} / 下:${item.chosen.pBot.shortName} / 下端FL+${Math.round(item.chosen.actualBottomFL)}</span>
+          </div>
+          <button type="button" onclick="removeSavedItem(${i})" style="padding:4px 8px;">削除</button>
+        </div>
+      `).join("");
+    }
+
+    function copyAllProjectList() {
+      if (savedItems.length === 0) {
+        showToast("リストが空です");
+        return;
+      }
+      const text = savedItems.map((item, i) => `--- [${i + 1}台目] ---\n` + formatSpecText(item)).join("\n\n");
+      copyText(text);
+    }
+
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast("クリップボードにコピーしました")).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("クリップボードにコピーしました");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initPresets();
+      recalc();
+    });
+  </script>
+</body>
+</html>
